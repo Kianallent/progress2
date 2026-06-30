@@ -61,7 +61,7 @@ docker compose version
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/Kianallent/Progres1_Sisi_server.git
+git clone https://github.com/rosekhati/Progres1_Sisi_server.git
 cd simple-lms
 ```
 
@@ -222,11 +222,11 @@ http://localhost:8000
 
 **Nama**
 
-Kian Allentabhima Rizqiawan
+Rosekhati
 
 **Nim**
 
-A11.2023.15402
+A11.2023.15496
 
 **Mata Kuliah**
 
