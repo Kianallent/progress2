@@ -1,237 +1,69 @@
-# Simple LMS - Docker & Django Foundation
+# Simple LMS - Django ORM Project
 
-## Deskripsi
+## 📌 Project Description
+Simple Learning Management System (LMS) built using Django ORM focusing on:
 
-Simple LMS merupakan proyek dasar Learning Management System (LMS) yang dibangun menggunakan Django dan PostgreSQL dengan Docker Compose sebagai media containerization.
-
-Project ini dibuat sebagai pemenuhan tugas **Progress 1 - Docker & Django Foundation** pada mata kuliah Sisi Server.
+- Database design with relational models
+- Query optimization using select_related & prefetch_related
+- Custom QuerySet implementation
+- Django Admin customization
+- N+1 query problem demonstration
 
 ---
 
-## Teknologi yang Digunakan
-
+## 🏗️ Tech Stack
+- Django 6.x
+- PostgreSQL
+- Docker
 - Python 3.11
-- Django 5.2
-- PostgreSQL 15
-- Docker
-- Docker Compose
 
 ---
 
-## Struktur Project
+## 📦 Features
 
-```
-simple-lms/
-│
-├── config/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── wsgi.py
-│   ├── asgi.py
-│   └── __init__.py
-│
-├── docker-compose.yml
-├── Dockerfile
-├── requirements.txt
-├── .env.example
-├── manage.py
-└── README.md
-```
+### 1. User Management
+- Custom User model with roles:
+  - Admin
+  - Instructor
+  - Student
 
----
+### 2. Course Structure
+- Category (self-referencing hierarchy)
+- Course (instructor, category)
+- Lesson (ordered content)
 
-## Persyaratan
+### 3. Enrollment System
+- Student course enrollment
+- Unique constraint (no duplicate enrollment)
 
-Pastikan telah menginstall:
-
-- Docker
-- Docker Compose
-
-Cek instalasi:
-
-```bash
-docker --version
-docker compose version
-```
+### 4. Progress Tracking
+- Track completed lessons per student
 
 ---
 
-## Cara Menjalankan Project
+## ⚙️ Query Optimization
 
-### 1. Clone Repository
+### ❌ N+1 Problem Example
+- Multiple queries executed per loop iteration
+- Inefficient database access
 
-```bash
-git clone https://github.com/rosekhati/Progres1_Sisi_server.git
-cd simple-lms
-```
+### ✅ Optimized Query
+- Using `select_related` for ForeignKey
+- Using `prefetch_related` for reverse relations
 
 ---
 
-### 2. Build Docker Image
+## 📊 Query Comparison Result
 
-```bash
-docker compose up --build
-```
+| Method | Query Count | Performance |
+|--------|------------|------------|
+| N+1 Problem | High (10–20+) | Slow |
+| Optimized Query | Low (3–6) | Fast |
 
-atau
+---
 
+## 🧪 How to Run
+
+### 1. Setup Docker
 ```bash
 docker compose up -d --build
-```
-
----
-
-### 3. Melihat Status Container
-
-```bash
-docker compose ps
-```
-
----
-
-### 4. Menjalankan Migration
-
-```bash
-docker compose exec web python manage.py migrate
-```
-
----
-
-### 5. Membuat Superuser
-
-```bash
-docker compose exec web python manage.py createsuperuser
-```
-
----
-
-### 6. Menjalankan Aplikasi
-
-Buka browser:
-
-```
-http://localhost:8000
-```
-
----
-
-### 7. Login Admin
-
-```
-http://localhost:8000/admin
-```
-
----
-
-## Docker Services
-
-Project terdiri dari dua container:
-
-| Service | Image | Port |
-|----------|-------|------|
-| Django Web | Python 3.11 | 8000 |
-| PostgreSQL | postgres:15-alpine | 5432 |
-
----
-
-## Environment Variables
-
-File `.env.example`
-
-```
-DEBUG=True
-
-DB_NAME=lms_db
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_HOST=database
-DB_PORT=5432
-```
-
----
-
-## Docker Commands
-
-Menjalankan project
-
-```bash
-docker compose up -d
-```
-
-Build ulang
-
-```bash
-docker compose up --build
-```
-
-Melihat log
-
-```bash
-docker compose logs
-```
-
-Menghentikan container
-
-```bash
-docker compose down
-```
-
-Menghapus container beserta volume
-
-```bash
-docker compose down -v
-```
-
----
-
-## Hasil Pengujian
-
-Berikut hasil implementasi project:
-
-✅ Docker Compose berhasil dijalankan
-
-✅ Django berjalan pada:
-
-```
-http://localhost:8000
-```
-
-✅ PostgreSQL berhasil terkoneksi
-
-✅ Migration berhasil dijalankan
-
-✅ Django Admin dapat diakses
-
----
-
-## Screenshot
-
-### Halaman Welcome Django
-
-![Simple LMS](screnshot/DjangoHome.png)
-
----
-
-### Halaman Django Admin
-
-![Simple LMS](screnshot/DjangoAdmin.png)
-
----
-
-## Author
-
-**Nama**
-
-Rosekhati
-
-**Nim**
-
-A11.2023.15496
-
-**Mata Kuliah**
-
-Sisi Server
-
-**Project**
-
-Progress 1 — Simple LMS Docker & Django Foundation
